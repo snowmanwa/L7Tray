@@ -1,0 +1,8 @@
+/target/
+*.exe
+*.zip
+*.macro
+*.l7macro
+!examples/L7.l7macro
+L7Tray-*.txt
+.env*

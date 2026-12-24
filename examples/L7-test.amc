@@ -1,0 +1,24 @@
+<Root>
+  <DefaultMacro>
+    <Major></Major>
+    <Description>Type L7</Description>
+    <Comment>L7</Comment>
+    <GUIOption><RepeatType>0</RepeatType></GUIOption>
+    <KeyUp><Syntax></Syntax></KeyUp>
+    <KeyDown>
+      <Syntax>
+KeyDown 265 1
+Delay 35 ms
+KeyDown 15 1
+Delay 55 ms
+KeyUp 15 1
+Delay 20 ms
+KeyUp 265 1
+Delay 100 ms
+KeyDown 36 1
+Delay 70 ms
+KeyUp 36 1
+      </Syntax>
+    </KeyDown>
+  </DefaultMacro>
+</Root>
