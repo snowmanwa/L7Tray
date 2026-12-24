@@ -1,5 +1,7 @@
 # L7Tray
 
+**简体中文** · [English](README.en.md)
+
 机械师 **L7 Air 1K** 的 Windows 托盘工具。看一眼托盘就能知道剩余电量，右键切换 DPI，左键打开设置面板。用 Rust 和 Win32 编写，单文件运行，无需常驻原厂软件。支持录制多套侧键宏，也能导入其他鼠标软件的部分宏文件。
 
 ![L7Tray 的五档 DPI 设置，示例中第 4 档为 2000 DPI](docs/dashboard.png)
