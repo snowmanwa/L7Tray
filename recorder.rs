@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (c) 2026 L7Tray contributors
+
 // All hooks and recording state are owned by the tray message thread.
 #[derive(Clone, Copy, Debug, PartialEq)]
 struct Step {

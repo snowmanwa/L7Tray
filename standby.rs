@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (c) 2026 L7Tray contributors
+
 // Profile zero on the L7 Air 1K: 77..79 are Bluetooth, 79..81 are 2.4 GHz.
 const RADIO_SLEEP: u8 = 79;
 const HOLD_TIMER: usize = 82;

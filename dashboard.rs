@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (c) 2026 L7Tray contributors
+
 // Project icon over a radial grid.
 fn hero_pixel(px: f32, py: f32) -> u32 {
     let u = px - 137.;

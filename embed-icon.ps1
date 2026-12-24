@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (c) 2026 L7Tray contributors
+
 $ErrorActionPreference="Stop"
 Add-Type -TypeDefinition @"
 using System;

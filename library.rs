@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (c) 2026 L7Tray contributors
+
 use std::path::{Path, PathBuf};
 use windows_sys::Win32::UI::Controls::Dialogs::*;
 thread_local! {

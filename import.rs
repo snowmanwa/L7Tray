@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (c) 2026 L7Tray contributors
+
 // Decode data only. No shell, script engine, external entities or program launches.
 type Parsed<T> = Result<T, String>;
 #[derive(Default)]

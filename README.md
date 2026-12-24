@@ -73,4 +73,4 @@ Copy-Item .\target\release\L7Tray.exe .\L7Tray.exe
 
 ## 许可与致谢
 
-采用 [MIT 许可证](LICENSE)。依赖许可见 [THIRD_PARTY.txt](THIRD_PARTY.txt)。电量查询的研究参考了 [Wireless Device Battery Monitor](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor)。
+当前主分支采用 [GNU 通用公共许可证第 3 版（GPL-3.0-only）](LICENSE)。允许使用、修改和商业使用；分发受 GPL 约束的程序或修改版时，须遵守 GPL 的源码提供及同许可证等要求。此前以 MIT 许可发布的 v1.0.0 仍适用其原有许可，历史版权及许可声明见 [NOTICE](NOTICE)。第三方依赖保留各自许可，见 [THIRD_PARTY.txt](THIRD_PARTY.txt)。电量查询的研究参考了 [Wireless Device Battery Monitor](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor)。

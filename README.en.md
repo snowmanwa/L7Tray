@@ -77,4 +77,4 @@ The last command embeds the icon in the executable in the project root. Default 
 
 ## License and acknowledgments
 
-L7Tray uses the [MIT License](LICENSE). See [THIRD_PARTY.txt](THIRD_PARTY.txt) for dependency licenses. [Wireless Device Battery Monitor](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor) helped inform the battery query implementation.
+The current main branch is licensed under the [GNU General Public License, version 3 only (GPL-3.0-only)](LICENSE). Use, modification, and commercial use are permitted; distribution of GPL-covered programs or modified versions must comply with the GPL, including its source and same-license requirements. The previously published MIT-licensed v1.0.0 retains its original license; see [NOTICE](NOTICE) for historical copyright and license notices. Third-party dependencies retain their respective licenses; see [THIRD_PARTY.txt](THIRD_PARTY.txt). [Wireless Device Battery Monitor](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor) helped inform the battery query implementation.
