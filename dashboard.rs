@@ -368,12 +368,12 @@ unsafe fn draw(dc: HDC, h: HWND) {
         if STARTS { 0x10372e } else { WHITE },
     );
     if PAGE == 0 {
-        text(dc, "灵敏度档位", 304, 82, 245, 43, 21, WHITE, true, false);
+        text(dc, "灵敏度档位", 304, 70, 245, 43, 21, WHITE, true, false);
         text(
             dc,
             "选择档位后编辑或启用",
             565,
-            84,
+            72,
             190,
             40,
             13,
@@ -385,13 +385,13 @@ unsafe fn draw(dc: HDC, h: HWND) {
             let x = 304 + i as i32 * 92;
             let sel = i == slot;
             let hue = if sel { MINT } else { SOFT };
-            block(dc, x, 137, 84, 82, 11, if sel { MINT } else { EDGE });
+            block(dc, x, 118, 84, 70, 11, if sel { MINT } else { EDGE });
             block(
                 dc,
                 x + 1,
-                138,
+                119,
                 82,
-                80,
+                68,
                 10,
                 touch(20 + i as i32, if sel { 0x14332f } else { 0x161d27 }),
             );
@@ -399,7 +399,7 @@ unsafe fn draw(dc: HDC, h: HWND) {
                 dc,
                 &format!("0{}", i + 1),
                 x + 11,
-                145,
+                121,
                 40,
                 23,
                 13,
@@ -408,14 +408,14 @@ unsafe fn draw(dc: HDC, h: HWND) {
                 false,
             );
             if active == i {
-                block(dc, x + 63, 153, 7, 7, 4, MINT);
+                block(dc, x + 63, 132, 7, 7, 4, MINT);
             }
             text(
                 dc,
                 &n[i].to_string(),
                 x,
-                169,
-                84,
+                143,
+                72,
                 40,
                 20,
                 if sel { MINT } else { WHITE },
@@ -423,12 +423,12 @@ unsafe fn draw(dc: HDC, h: HWND) {
                 true,
             );
         }
-        block(dc, 305 + (POS * 92.) as i32, 225, 82, 3, 2, MINT);
+        block(dc, 305 + (POS * 92.) as i32, 194, 82, 3, 2, MINT);
         text(
             dc,
             &format!("第 {} 档  /  DPI", slot + 1),
             305,
-            244,
+            202,
             185,
             28,
             15,
@@ -440,7 +440,7 @@ unsafe fn draw(dc: HDC, h: HWND) {
             dc,
             "100 – 26000    ·    步长 50",
             559,
-            244,
+            202,
             200,
             28,
             13,
@@ -451,7 +451,7 @@ unsafe fn draw(dc: HDC, h: HWND) {
         block(
             dc,
             304,
-            281,
+            235,
             452,
             62,
             11,
@@ -461,10 +461,10 @@ unsafe fn draw(dc: HDC, h: HWND) {
                 EDGE
             },
         );
-        block(dc, 305, 282, 450, 60, 10, FIELD);
+        block(dc, 305, 236, 450, 60, 10, FIELD);
         for (i, x, s) in [(31, 314, "−"), (32, 704, "+")] {
-            block(dc, x, 291, 42, 42, 8, touch(i, 0x202a36));
-            text(dc, s, x, 288, 42, 45, 23, WHITE, false, true)
+            block(dc, x, 245, 42, 42, 8, touch(i, 0x202a36));
+            text(dc, s, x, 242, 42, 45, 23, WHITE, false, true)
         }
         button(
             dc,
@@ -475,12 +475,40 @@ unsafe fn draw(dc: HDC, h: HWND) {
                 "启用该档位"
             },
             304,
-            363,
+            310,
             184,
-            48,
+            46,
             false,
         );
-        button(dc, 1, "保存到鼠标", 500, 363, 256, 48, true);
+        button(dc, 1, "保存到鼠标", 500, 310, 256, 46, true);
+        text(dc, "回报率", 304, 373, 78, 38, 15, WHITE, true, false);
+        if stages(&d)[0] > 0 && (d[RATE_OFFSET] as usize) < RATES.len() {
+            for (i, hz) in RATES.iter().enumerate() {
+                button(
+                    dc,
+                    40 + i as i32,
+                    &format!("{hz} Hz"),
+                    RATE_X + i as i32 * 96,
+                    RATE_Y,
+                    88,
+                    38,
+                    d[RATE_OFFSET] as usize == i,
+                );
+            }
+        } else {
+            text(
+                dc,
+                "暂不可用，请刷新设备",
+                RATE_X,
+                RATE_Y,
+                370,
+                38,
+                14,
+                SOFT,
+                false,
+                true,
+            );
+        }
     } else {
         if PAGE == 2 {
             library_draw(dc)
@@ -573,6 +601,8 @@ unsafe fn macro_draw(dc: HDC) {
         text(dc, &all[i].0, x, y, 108, 29, 13, WHITE, false, true);
     }
 }
+const RATE_X: i32 = 380;
+const RATE_Y: i32 = 373;
 unsafe fn hit(x: i32, y: i32) -> i32 {
     let inside = |a, b, c, d| x >= a && x < a + c && y >= b && y < b + d;
     if y < 63 {
@@ -601,15 +631,24 @@ unsafe fn hit(x: i32, y: i32) -> i32 {
     }
     if PAGE == 0 {
         for i in 0..5 {
-            if inside(304 + i * 92, 137, 84, 82) {
+            if inside(304 + i * 92, 118, 84, 70) {
                 return 20 + i;
             }
         }
+        if let Some((_, d)) = TARGET {
+            if stages(&d)[0] > 0 && (d[RATE_OFFSET] as usize) < RATES.len() {
+                for i in 0..4 {
+                    if inside(RATE_X + i * 96, RATE_Y, 88, 38) {
+                        return 40 + i;
+                    }
+                }
+            }
+        }
         for (id, a, b, c, d) in [
-            (31, 314, 291, 42, 42),
-            (32, 704, 291, 42, 42),
-            (4, 304, 363, 184, 48),
-            (1, 500, 363, 256, 48),
+            (31, 314, 245, 42, 42),
+            (32, 704, 245, 42, 42),
+            (4, 304, 310, 184, 46),
+            (1, 500, 310, 256, 46),
         ] {
             if inside(a, b, c, d) {
                 return id;
@@ -711,6 +750,16 @@ unsafe fn command(h: HWND, id: i32) {
                 STARTS = !STARTS
             } else {
                 note(h, "无法更改启动项", true)
+            }
+        }
+        40..=43 if PAGE == 0 => {
+            let i = (id - 40) as usize;
+            match set_rate(d, i) {
+                Ok(new) => {
+                    TARGET = Some((slot, new));
+                    note(h, &format!("回报率已核对  ·  {} Hz", RATES[i]), false)
+                }
+                Err(msg) => note(h, msg, true),
             }
         }
         20..=24 => select_slot(h, (id - 20) as usize, d),
@@ -870,7 +919,7 @@ unsafe fn editor(slot: usize, d: [u8; 72]) {
         null(),
         WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_NUMBER as u32 | ES_CENTER as u32,
         sc(388),
-        sc(293),
+        sc(247),
         sc(284),
         sc(40),
         h,

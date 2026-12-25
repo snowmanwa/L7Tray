@@ -2,13 +2,17 @@
 
 [简体中文](README.md) · **English**
 
-L7Tray is a Windows tray utility for the **Machenike L7 Air 1K**. Check the battery level at a glance, right-click to switch DPI presets, or left-click to open settings. You can record multiple side-button macros and import selected formats from other mouse utilities.
+L7Tray is a Windows tray utility for the **Machenike L7 Air 1K**. Check the battery level at a glance, right-click to switch DPI presets, or left-click to open settings and select a polling-rate preset. You can record multiple side-button macros and import selected formats from other mouse utilities.
 
 Built with Rust and Win32, L7Tray runs as a single executable. You can close the manufacturer's software while using it.
 
-![Five DPI presets with preset 4 set to 2000 DPI](docs/dashboard.png)
+![Five DPI presets (v1.0.0 sample screenshot)](docs/dashboard.png)
 
 > The screenshots show sample data. L7Tray is an independent community project with no affiliation to Machenike. The public build uses its own mouse illustration.
+
+## What's new in v1.1.0
+
+Added 125 / 250 / 500 / 1000 Hz polling-rate presets on the DPI settings page, with device configuration readback after a change. See the [changelog](CHANGELOG.md).
 
 ## Quick start
 
@@ -22,11 +26,12 @@ The app uses Chinese labels. The steps below include the labels you'll see on sc
 | --- | --- |
 | Set preset 4 to 2000 DPI | Left-click the tray icon, open **DPI 设置**, select preset 4, enter 2000, and click **保存到鼠标** (Save to mouse). If another preset is active, click **启用该档位** (Activate preset). |
 | Switch presets | Right-click the tray icon, open **鼠标 DPI**, and select a preset. |
+| Change polling rate | Open **DPI 设置**, select 125 / 250 / 500 / 1000 Hz and wait for readback verification. |
 | Set sleep timers | Right-click and open **鼠标待机** (Sleep). Choose a time for each stage or enter custom values in minutes. |
 | Check the battery | Wake the mouse and click **刷新** (Refresh). L7Tray checks once a minute and skips the query when there's been no new system input. |
 | Quit | Right-click and choose **退出托盘** (Exit). |
 
-**L7Tray writes DPI and sleep settings to the mouse.** Note the original values before making changes. The five DPI presets range from 100 to 26,000 in steps of 50. L7Tray reads the settings back after saving. The displayed DPI comes from the device configuration. L7Tray does not measure physical movement or change Windows pointer speed.
+**L7Tray writes DPI, polling rate and sleep settings to the mouse.** Note the original values before making changes. The five DPI presets range from 100 to 26,000 in steps of 50. L7Tray reads the settings back after saving. The displayed DPI comes from the device configuration. L7Tray does not measure physical movement or change Windows pointer speed. Polling rate is a device configuration preset, not a measured USB report frequency. Failed readback is reported rather than shown as success.
 
 Windows displays a notification when the battery falls below 5%. If you miss the alert, check your notification and Do Not Disturb settings.
 
@@ -46,7 +51,7 @@ Sleep timers apply only in 2.4 GHz mode. Enter whole minutes from 1 to 254. Stag
 
 **Save multiple macros and switch between them without recording again.** For example, assign Save Document to **后侧键** (rear button) and Switch Tabs to **前侧键** (front button). To change an assignment, select a button at the top of the library and click **绑定** (Assign) beside a macro. Each button runs one macro at a time. Your previous macro stays in the library.
 
-- **Switching mice** — L7Tray listens for standard Windows Back and Forward button events. Mice from other brands that send these events may work with the same assignments. All mice share the bindings. Per-device assignments are unavailable. Other models remain unverified, and battery, DPI, and sleep controls target only the L7 Air 1K.
+- **Switching mice** — L7Tray listens for standard Windows Back and Forward button events. Mice from other brands that send these events may work with the same assignments. All mice share the bindings. Per-device assignments are unavailable. Other models remain unverified, and battery, DPI, polling rate, and sleep controls target only the L7 Air 1K.
 - **Moving to another computer** — Copy your saved `.l7macro` files, open **宏库 → 导入文件** (Import file) on the new computer, and assign the macros again. For recorded pointer movements, you may need to reposition the target window.
 - **Migrating from another utility** — Try importing an A4Tech or Bloody AMC file or a Razer Synapse XML file. Review the preview and save a new L7 macro. The original file remains unchanged. Only some actions can be converted.
 

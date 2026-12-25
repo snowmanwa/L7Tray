@@ -834,6 +834,61 @@ fn stages(d: &[u8; 72]) -> [u16; 5] {
         u16::from_le_bytes([d[j], d[j + 1]]).saturating_mul(50)
     })
 }
+// Profile zero stores the polling rate index immediately before the active DPI slot.
+const RATE_OFFSET: usize = 11;
+const RATES: [u16; 4] = [125, 250, 500, 1000];
+
+fn rate_change(mut d: [u8; 72], index: usize) -> Option<[u8; 72]> {
+    if d[RATE_OFFSET] as usize >= RATES.len() || index >= RATES.len() || stages(&d)[0] == 0 {
+        return None;
+    }
+    d[RATE_OFFSET] = index as u8;
+    Some(d)
+}
+
+unsafe fn set_rate(d: [u8; 72], index: usize) -> Result<[u8; 72], &'static str> {
+    let expected = rate_change(d, index).ok_or("回报率不可用，请刷新设备")?;
+    let _guard = TRANSFER.lock().map_err(|_| "设备忙，请重试")?;
+    if config() != Some(d)
+        || packet(5, 1, RATE_OFFSET as u8, 0).is_none_or(|r| r[8] != d[RATE_OFFSET])
+    {
+        return Err("配置已变化或设备无响应，请唤醒鼠标后刷新");
+    }
+    if expected == d {
+        return Ok(d);
+    }
+    if packet(1, 0, 0, 0).is_none() {
+        return Err("无法进入设置模式，未修改回报率");
+    }
+    let _ = packet(6, 1, RATE_OFFSET as u8, index as u16);
+    let _ = packet(2, 0, 0, 0);
+    Sleep(200);
+    if config() != Some(expected) {
+        return Err("无法核实回报率，请唤醒鼠标后刷新");
+    }
+    Ok(expected)
+}
+
+#[test]
+fn rate_preserves_dpi() {
+    let mut d = [1u8; 72];
+    d[0] = 0;
+    d[12] = 4;
+    assert_eq!(RATES, [125, 250, 500, 1000]);
+    for old in 0..4 {
+        d[11] = old;
+        for i in 0..4 {
+            let mut expected = d;
+            expected[11] = i as u8;
+            assert_eq!(rate_change(d, i), Some(expected));
+        }
+    }
+    assert_eq!(rate_change(d, 4), None);
+    d[11] = 255;
+    assert_eq!(rate_change(d, 1), None);
+    assert_eq!(rate_change([0; 72], 1), None);
+}
+
 unsafe fn save(slot: usize, d: [u8; 72], new: Option<u16>) -> bool {
     let Ok(_guard) = TRANSFER.lock() else {
         return false;
@@ -937,6 +992,11 @@ fn panel_check() {
             d[16 + 9 * i] = *v;
         }
         editor(3, d);
+        for i in 0..4 {
+            assert_eq!(hit(400 + i * 96, 390), 40 + i);
+        }
+        assert_eq!(hit(400, 330), 4);
+        assert_eq!(hit(550, 330), 1);
         let h = EDITOR;
         assert!(!h.is_null());
         assert_ne!(IsWindowVisible(GetDlgItem(h, 10)), 0);
